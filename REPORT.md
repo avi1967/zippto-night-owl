@@ -109,4 +109,5 @@ I used Claude as a support tool during the project, mainly for debugging SQL, ch
 
 **Where AI was wrong:**
 The first forecast used a linear trend with weekday effects. Its holdout error was 4.6%, worse than the 3.6% naive baseline. It extrapolated the fading launch effect, so I rejected it and used a weekday-average forecast instead.
+
 **Takeaway:** AI helped with implementation and debugging, but I relied on the data and validation checks to make the final analytical decisions.
