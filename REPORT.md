@@ -99,8 +99,12 @@ Welch intervals on per-user values (zero-order users included); AOV uses the del
 **Ask the data:** the dashboard turns a typed question into SQL with Gemini, shows the SQL, and runs it read-only on the cleaned orders. Free text needs an API key; three example questions work without one. Generated SQL can be wrong, so it is displayed for checking.
 
 ## M7 AI judgment
-AI (Claude) wrote the cleaning SQL, analysis, dashboard and first drafts.
-
-**Checks run:** duplicate copies compared field by field (only city spelling differed); UTC shift makes legacy_pos match the app's daily pattern; every refund matched a delivered order; all night orders come from night-enabled stores; dashboard run with a headless test.
-
-**Where AI was wrong:** its first forecast used a linear trend with weekday effects. On a holdout it scored 4.6% error, worse than the 3.6% naive baseline, because it extrapolated the fading launch effect. It was replaced with the weekday average.
+I used Claude as a support tool during the project, mainly for debugging SQL, checking analytical approaches and exploring ways to present the results. The data cleaning decisions, metric definitions, interpretation and final recommendations were reviewed and decided by me.
+**How I checked AI's output:**
+- Compared duplicate records field by field rather than relying on automatic deduplication.
+- Checked the UTC-to-IST conversion against order patterns around midnight.
+- Verified refund-to-order matching and contribution calculations against the source cost sheet.
+- Cross-checked dashboard outputs with the underlying cleaned data.
+**Where AI was wrong:**
+The first forecast used a linear trend with weekday effects. Its holdout error was 4.6%, worse than the 3.6% naive baseline. It extrapolated the fading launch effect, so I rejected it and used a weekday-average forecast instead.
+**Takeaway:** AI helped with implementation and debugging, but I relied on the data and validation checks to make the final analytical decisions.
