@@ -100,11 +100,13 @@ Welch intervals on per-user values (zero-order users included); AOV uses the del
 
 ## M7 AI judgment
 I used Claude as a support tool during the project, mainly for debugging SQL, checking analytical approaches and exploring ways to present the results. The data cleaning decisions, metric definitions, interpretation and final recommendations were reviewed and decided by me.
+
 **How I checked AI's output:**
 - Compared duplicate records field by field rather than relying on automatic deduplication.
 - Checked the UTC-to-IST conversion against order patterns around midnight.
 - Verified refund-to-order matching and contribution calculations against the source cost sheet.
 - Cross-checked dashboard outputs with the underlying cleaned data.
+
 **Where AI was wrong:**
 The first forecast used a linear trend with weekday effects. Its holdout error was 4.6%, worse than the 3.6% naive baseline. It extrapolated the fading launch effect, so I rejected it and used a weekday-average forecast instead.
 **Takeaway:** AI helped with implementation and debugging, but I relied on the data and validation checks to make the final analytical decisions.
